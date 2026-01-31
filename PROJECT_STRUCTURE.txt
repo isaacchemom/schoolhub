@@ -1,0 +1,67 @@
+.
+├── Dockerfile
+├── PROJECT_STRUCTURE.txt
+├── QUICK_START.md
+├── README.md
+├── SETUP_INSTRUCTIONS.md
+├── app
+│   ├── Events
+│   ├── Exceptions
+│   ├── Http
+│   │   ├── Controllers
+│   │   ├── Middleware
+│   │   └── Requests
+│   ├── Jobs
+│   ├── Listeners
+│   ├── Models
+│   │   ├── Exams
+│   │   ├── SubscriptionPlan.php
+│   │   ├── Tenant.php
+│   │   └── models.php
+│   ├── Providers
+│   └── Services
+│       ├── Exams
+│       ├── Fees
+│       ├── PaymentGateways
+│       ├── Payments
+│       ├── Reports
+│       ├── Security
+│       └── Subscription
+├── bootstrap
+├── composer.json
+├── config
+│   ├── app.php
+│   └── database.php
+├── database
+│   ├── factories
+│   ├── migrations
+│   │   ├── database_migrations.php
+│   │   └── saas_migrations.php
+│   └── seeders
+├── docker-compose.yml
+├── package.json
+├── public
+│   ├── css
+│   ├── images
+│   ├── js
+│   ├── manifest.json
+│   └── service-worker.js
+├── resources
+│   ├── css
+│   ├── js
+│   │   ├── Pages
+│   │   ├── components
+│   │   └── pwa-init.js
+│   └── views
+│       └── app.blade.php
+├── routes
+├── storage
+│   ├── app
+│   ├── framework
+│   └── logs
+├── tests
+│   ├── Feature
+│   └── Unit
+└── vite.config.js
+
+44 directories, 20 files

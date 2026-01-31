@@ -1,0 +1,99 @@
+'''version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: schoolhub_app
+    restart: unless-stopped
+    working_dir: /app
+    environment:
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_DATABASE=schoolhub
+      - DB_USERNAME=schoolhub
+      - DB_PASSWORD=schoolhub
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+    volumes:
+      - ./:/app
+      - ./storage:/app/storage
+      - ./bootstrap/cache:/app/bootstrap/cache
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+      - redis
+    networks:
+      - schoolhub
+
+  db:
+    image: mysql:8.0
+    container_name: schoolhub_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: schoolhub
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_PASSWORD: schoolhub
+      MYSQL_USER: schoolhub
+    volumes:
+      - dbdata:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    networks:
+      - schoolhub
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: schoolhub_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    networks:
+      - schoolhub
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      timeout: 3s
+      retries: 5
+
+  nginx:
+    image: nginx:alpine
+    container_name: schoolhub_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./:/app
+      - ./docker/nginx/conf.d:/etc/nginx/conf.d
+      - ./docker/nginx/ssl:/etc/nginx/ssl
+    depends_on:
+      - app
+    networks:
+      - schoolhub
+
+  node:
+    image: node:18-alpine
+    container_name: schoolhub_node
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: npm run dev
+    ports:
+      - "5173:5173"
+    networks:
+      - schoolhub
+
+volumes:
+  dbdata:
+    driver: local
+
+networks:
+  schoolhub:
+    driver: bridge
+'''
